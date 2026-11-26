@@ -1,8 +1,80 @@
-format = "tickwave-annotations/1"
+format = "tickwave-annotations/1.1"
 recording = "gcc-swd-reads.tickwave"
 recording_id = "blake3:a8aaa4b3fcf592584fcc139b0007c5139512b0f4e7ff6de1fed17157b9ff9649"
-include = ["gcc-swd-reads.wire_swd.jsonl"]
 
 # How a view starts where its page says nothing: in Verge's colour.
 [view]
 colour = ["#0f8a6c", "#1aa384"]
+
+# Who drives SWDIO, as the SWD decoder paints it, in the key's words; grey and dashed where
+# neither does, in a turnaround.
+[[role]]
+name = "probe"
+label = "probe drives"
+
+[[role]]
+name = "target"
+label = "target drives"
+
+[[role]]
+name = "neither"
+label = "neither drives"
+colour = ["#738691", "#636e79"]
+dash = [1.33, 0.67]
+
+# SWD with ADIv5 and MEM-AP, and SWD's sessions.
+
+[[decode]]
+id = "swd"
+decoder = "swd"
+version = 1
+label = "SWD"
+inputs = { SWCLK = "SWCLK", SWDIO = "SWDIO" }
+
+[[decode]]
+id = "adi"
+decoder = "adiv5"
+version = 1
+label = "ADIv5"
+inputs = { transfers = { analysis = "swd" } }
+
+[[decode]]
+id = "mem"
+decoder = "mem-ap"
+version = 1
+label = "MEM-AP"
+inputs = { accesses = { analysis = "adi" } }
+
+[[decode]]
+id = "sessions"
+decoder = "swd-sessions"
+version = 1
+label = "SWD sessions"
+inputs = { transfers = { analysis = "swd" } }
+settings = { pause = "20 ms" }
+
+# Each session by the clock asked for, which the wire doesn't hold. The charts' points and the
+# measurements page cite these.
+[[annotation]]
+id = "session-50"
+ref = "sessions/session/378584639"
+label = "50 MHz asked"
+values = { asked = "50 MHz" }
+
+[[annotation]]
+id = "session-37.5"
+ref = "sessions/session/489269052"
+label = "37.5 MHz asked"
+values = { asked = "37.5 MHz" }
+
+[[annotation]]
+id = "session-30"
+ref = "sessions/session/598667020"
+label = "30 MHz asked"
+values = { asked = "30 MHz" }
+
+[[annotation]]
+id = "session-10"
+ref = "sessions/session/711623624"
+label = "10 MHz asked"
+values = { asked = "10 MHz" }

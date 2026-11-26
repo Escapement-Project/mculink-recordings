@@ -34,7 +34,7 @@
      "evidence": {
       "recording": "gcc-swd-reads.tickwave",
       "annotations": "gcc-swd-reads.annotations.toml",
-      "annotation": "wire_swd/session/711318761"
+      "annotation": "session-10"
      }
     },
     null,
@@ -44,7 +44,7 @@
      "evidence": {
       "recording": "gcc-swd-reads.tickwave",
       "annotations": "gcc-swd-reads.annotations.toml",
-      "annotation": "wire_swd/session/597942553"
+      "annotation": "session-30"
      }
     },
     {
@@ -52,7 +52,7 @@
      "evidence": {
       "recording": "gcc-swd-reads.tickwave",
       "annotations": "gcc-swd-reads.annotations.toml",
-      "annotation": "wire_swd/session/488535345"
+      "annotation": "session-37.5"
      }
     },
     {
@@ -60,7 +60,7 @@
      "evidence": {
       "recording": "gcc-swd-reads.tickwave",
       "annotations": "gcc-swd-reads.annotations.toml",
-      "annotation": "wire_swd/session/377858886"
+      "annotation": "session-50"
      }
     }
    ]
@@ -82,7 +82,7 @@
      "evidence": {
       "recording": "gcc-swd-reads-capture100000.tickwave",
       "annotations": "gcc-swd-reads-capture100000.annotations.toml",
-      "annotation": "wire_swd/session/623420159"
+      "annotation": "session-30"
      }
     },
     {
@@ -90,7 +90,7 @@
      "evidence": {
       "recording": "gcc-swd-reads-capture100000.tickwave",
       "annotations": "gcc-swd-reads-capture100000.annotations.toml",
-      "annotation": "wire_swd/session/501320146"
+      "annotation": "session-37.5"
      }
     },
     {
@@ -98,7 +98,7 @@
      "evidence": {
       "recording": "gcc-swd-reads-capture100000.tickwave",
       "annotations": "gcc-swd-reads-capture100000.annotations.toml",
-      "annotation": "wire_swd/session/380466736"
+      "annotation": "session-50"
      }
     }
    ]
@@ -117,7 +117,7 @@
      "evidence": {
       "recording": "stock-swd-reads.tickwave",
       "annotations": "stock-swd-reads.annotations.toml",
-      "annotation": "wire_swd/session/371629830"
+      "annotation": "session-10"
      }
     },
     {
@@ -125,7 +125,7 @@
      "evidence": {
       "recording": "stock-swd-reads.tickwave",
       "annotations": "stock-swd-reads.annotations.toml",
-      "annotation": "wire_swd/session/545452707"
+      "annotation": "session-20"
      }
     },
     {
@@ -134,7 +134,7 @@
      "evidence": {
       "recording": "stock-swd-reads.tickwave",
       "annotations": "stock-swd-reads.annotations.toml",
-      "annotation": "wire_swd/session/604469553"
+      "annotation": "session-25"
      }
     },
     null,
@@ -145,7 +145,7 @@
      "evidence": {
       "recording": "stock-swd-reads.tickwave",
       "annotations": "stock-swd-reads.annotations.toml",
-      "annotation": "wire_swd/session/673495644"
+      "annotation": "session-50"
      }
     }
    ]

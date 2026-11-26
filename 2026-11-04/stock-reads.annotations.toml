@@ -1,8 +1,47 @@
-format = "tickwave-annotations/1"
+format = "tickwave-annotations/1.1"
 recording = "stock-reads.tickwave"
 recording_id = "blake3:ba9ec275bec2b2b97275dec1232fc01373cb79ccc09bc8d3806808abe2cd9b76"
-include = ["stock-reads.wire_clock.jsonl"]
 
 # How a view starts where its page says nothing: in NXP's colour.
 [view]
 colour = ["#2a78d6", "#3987e5"]
+
+# JTAG with JTAG-DP, ADIv5 and MEM-AP over a chain of the 4-bit debug TAP nearest TDO and a
+# 6-bit TAP, and the clock on TCK.
+
+[[decode]]
+id = "jtag"
+decoder = "jtag"
+version = 1
+label = "JTAG"
+inputs = { TCK = "TCK", TMS = "TMS", TDI = "TDI", TDO = "TDO" }
+settings = { chain = [4, 6] }
+
+[[decode]]
+id = "dp"
+decoder = "jtag-dp"
+version = 1
+label = "JTAG-DP"
+inputs = { scans = { analysis = "jtag" } }
+
+[[decode]]
+id = "adi"
+decoder = "adiv5"
+version = 1
+label = "ADIv5"
+inputs = { transfers = { analysis = "dp" } }
+
+[[decode]]
+id = "mem"
+decoder = "mem-ap"
+version = 1
+label = "MEM-AP"
+inputs = { accesses = { analysis = "adi" } }
+
+[[decode]]
+id = "clock"
+decoder = "clock"
+version = 1
+label = "TCK clock"
+inputs = { clock = "TCK" }
+settings = { pause = "20 ms", gap = "5 us", share = 2 }
