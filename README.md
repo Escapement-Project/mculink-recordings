@@ -6,14 +6,20 @@ Logic analyser recordings of MCU-Link probes driving a target's debug pins, in
 in its "On the wire" section opens the stretch of wire it comes from.
 
 Each set is a folder named by the date of its measurements. A recording, `NAME.tickwave`, carries
-its annotations, so it opens annotated on its own. The same annotations sit beside it as files.
-`NAME.annotations.toml` is written by hand and includes the files a decoder writes, such as
-`NAME.wire_swd.jsonl`. A decoder rewrites its own file whole, so a hand edit never gets lost. The
-hand-written file also says how a view of the recording starts: the trace's colour, and for cJTAG
-the channels, TCKC and TMSC without SWO. After a change to the files, `tickwave bundle` puts them
-into the recording again. `uv run python -I check.py` checks every recording's files with tickwave
-and that the recording carries those same files. tickwave's viewer opens a recording from its URL
-or from disk, and its command line describes one with `tickwave info NAME.tickwave`.
+its sidecar, so it opens decoded and annotated on its own. The same sidecar sits beside it,
+`NAME.annotations.toml`, written by hand. It says which of tickwave's decoders read the recording
+and with what settings, and a reader decodes the recording from that. It names each SWD session by
+the clock asked for, which the wire doesn't hold. It also says how a view of the recording starts:
+the trace's colour, the key's words for who drives the line, and for cJTAG the channels, TCKC and
+TMSC without SWO. Each recording holds a decode record too: what its decoders find over the whole
+recording, so a view of any stretch decodes at once.
+
+After a change to a sidecar, `tickwave bundle` puts it into the recording again, and `tickwave
+decode NAME.tickwave --record` writes the record again. `uv run python -I check.py` checks with
+tickwave that every recording carries its sidecar, that the sidecar holds, and that the record is
+current; `--full` also decodes each recording whole and compares. tickwave's viewer opens a
+recording from its URL or from disk, and its command line describes one with `tickwave info
+NAME.tickwave`.
 
 ## 2026-11-04
 
@@ -37,20 +43,20 @@ lines.
 | `gcc-oscan5-probe-rs` | Verge (GCC): probe-rs cJTAG OScan5 throughput |
 | `gcc-oscan6-probe-rs` | Verge (GCC): probe-rs cJTAG OScan6 throughput |
 
-The annotations come from three decoders. `wire_swd` finds each SWD transfer and marks an example of
-each kind and clock with its phases, and the first few unusual acknowledges, read parity failures
-and longer data periods, with how many there are. `wire_cjtag` marks example cJTAG frames by length.
-Across each example, both paint who drives the shared line, SWDIO or TMSC: the probe, the target, or
-in an SWD turnaround neither. `wire_clock` groups a clock's bursts by period. They live in
-mculink-bench's `tools/wire/`, and each annotation file's first line names the decoder and the hash
-of the version that wrote it.
+The SWD recordings decode as SWD, then ADIv5 and MEM-AP. The SWD sessions are split at each pause
+of 20 ms. Each session gives its clocks and the transfers whose acknowledge, parity or data periods
+stand out, with how many there are. The cJTAG recordings decode as cJTAG's packets and frames, then
+JTAG, JTAG-DP, ADIv5 and MEM-AP; the JTAG recordings as JTAG and the same three. Both also group
+their clock's bursts by period, TCKC's or TCK's. In each SWD transfer and cJTAG packet the decoders
+paint who drives the shared line, SWDIO or TMSC: the probe, the target, or in an SWD turnaround
+neither.
 
-In the SWD reads, each session's annotation also states its figures as values: the clock asked for,
-and the request, read data and write data clocks measured, in MHz. `wire-clock-request.chart.json`,
+In the SWD reads, each session states the request, read data and write data clocks it measured, in
+MHz, and the sidecar adds the clock asked for. `wire-clock-request.chart.json`,
 `wire-clock-read.chart.json` and `wire-clock-write.chart.json` chart them against the clock asked
 for, in tickwave's chart format, and each point names the session it comes from. They name NXP's
 firmware "Stock V3.174", as the measurements page's charts do. mculink-bench's
-`tools/wire/wire_chart.py` writes them from the annotations.
+`tools/wire/wire_chart.py` writes them from the sessions.
 
 ## Licence
 
