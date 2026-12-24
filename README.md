@@ -5,6 +5,8 @@ Logic analyser recordings of MCU-Link probes driving a target's debug pins, in
 [measurements page](https://escapement-project.github.io/verge/measurements/) cites them: a figure
 in its "On the wire" section opens the stretch of wire it comes from.
 
+If you're after the firmware or its tool, start at [Verge](https://escapement-project.github.io/verge/).
+
 Each set is a folder named by the date of its measurements. A recording, `NAME.tickwave`, carries
 its sidecar, so it opens decoded and annotated on its own. The same sidecar sits beside it,
 `NAME.annotations.toml`, written by hand. It says which of tickwave's decoders read the recording
